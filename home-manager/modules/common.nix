@@ -49,7 +49,7 @@ in
     pkgs.mmv-go
     pkgs.mo-viewer
     pkgs.neovim
-    pkgs.nodejs_22
+    pkgs.nodejs
     pkgs.pandoc
     pkgs.phpactor
     pkgs.pnpm

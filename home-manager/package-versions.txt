@@ -37,7 +37,7 @@ man-db-2.13.1
 mmv-go-0.1.6
 mo-viewer-1.6.9
 neovim-0.12.6
-nodejs-22.23.5
+nodejs-24.22.2
 pandoc-cli-3.7.0.2
 php-with-extensions-8.5.12
 phpactor-2026.10.07.0
