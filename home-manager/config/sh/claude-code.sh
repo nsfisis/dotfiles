@@ -21,4 +21,15 @@ if [ -n "$CLAUDECODE" ]; then
 
         command fd "$@"
     }
+
+    # gh reads its credentials from a location the sandbox protects, so it
+    # never works inside the sandbox.
+    gh() {
+        if [ -n "$SANDBOX_RUNTIME" ]; then
+            echo "Error: gh cannot work inside the sandbox (its credentials are protected by the sandbox). Retry the same command with dangerouslyDisableSandbox: true." >&2
+            return 1
+        fi
+
+        command gh "$@"
+    }
 fi
