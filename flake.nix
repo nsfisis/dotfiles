@@ -29,6 +29,12 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixgl = {
+      url = "github:nix-community/nixGL";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+    };
   };
 
   outputs =
@@ -39,6 +45,7 @@
       nur-packages,
       reparojson,
       home-manager,
+      nixgl,
       ...
     }:
     flake-utils.lib.eachDefaultSystem (
@@ -79,6 +86,7 @@
                 env = flake.env;
                 nurpkgs = import nur-packages { inherit pkgs; };
                 reparojson = reparojson.packages.${flake.system}.default;
+                inherit nixgl;
               };
               modules = [
                 ./home-manager/modules/common.nix

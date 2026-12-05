@@ -1,6 +1,8 @@
 {
+  config,
   pkgs,
   nurpkgs,
+  nixgl,
   reparojson,
   nodeName,
   env,
@@ -25,6 +27,9 @@ in
 
   news.display = "silent";
 
+  # Provide OpenGL to GUI apps installed via Nix on non-NixOS Linux.
+  targets.genericLinux.nixGL.packages = pkgs.lib.mkIf (env.os == "linux") nixgl.packages;
+
   home.packages = [
     # pkgs.alacritty
     pkgs.ast-grep
@@ -46,6 +51,7 @@ in
     pkgs.jnv
     pkgs.jq
     pkgs.just
+    (config.lib.nixGL.wrap pkgs.kitty)
     pkgs.mmv-go
     pkgs.mo-viewer
     pkgs.neovim
@@ -105,6 +111,9 @@ in
     ".config/fish/completions/git-sw.fish".source = ../../.config/fish/completions/git-sw.fish;
     ".config/gdb/gdbinit".source = ../../.config/gdb/gdbinit;
     ".config/git/ignore".source = ../../.config/git/ignore;
+    ".config/kitty/kitty.conf".source = ../../.config/kitty/kitty.conf;
+    ".config/kitty/kitty.linux.conf".source = ../../.config/kitty/kitty.linux.conf;
+    ".config/kitty/kitty.macos.conf".source = ../../.config/kitty/kitty.macos.conf;
     ".config/nvim".source = ../../.config/nvim;
     ".config/sh/claude-code.sh".source = ../config/sh/claude-code.sh;
     ".config/skk/jisyo.L".source = "${pkgs.skkDictionaries.l}/share/skk/SKK-JISYO.L";
