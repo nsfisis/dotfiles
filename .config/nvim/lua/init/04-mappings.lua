@@ -280,20 +280,10 @@ K.set('n', 'tsj', '<Cmd>rightbelow split<CR>')
 K.set('n', 'tsk', '<Cmd>leftabove split<CR>')
 K.set('n', 'tsl', '<Cmd>rightbelow vsplit<CR>')
 
-K.set('n', 'tsH', '<Cmd>topleft vsplit<CR>')
-K.set('n', 'tsJ', '<Cmd>botright split<CR>')
-K.set('n', 'tsK', '<Cmd>topleft split<CR>')
-K.set('n', 'tsL', '<Cmd>botright vsplit<CR>')
-
 K.set('n', 'twh', '<Cmd>leftabove vnew<CR>')
 K.set('n', 'twj', '<Cmd>rightbelow new<CR>')
 K.set('n', 'twk', '<Cmd>leftabove new<CR>')
 K.set('n', 'twl', '<Cmd>rightbelow vnew<CR>')
-
-K.set('n', 'twH', '<Cmd>topleft vnew<CR>')
-K.set('n', 'twJ', '<Cmd>botright new<CR>')
-K.set('n', 'twK', '<Cmd>topleft new<CR>')
-K.set('n', 'twL', '<Cmd>botright vnew<CR>')
 
 K.set('n', 'th', '<C-w>h')
 K.set('n', 'tj', '<C-w>j')
