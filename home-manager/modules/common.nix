@@ -13,7 +13,6 @@ let
   homeDirectory = env.homeDirectory;
   clipboardCopyCommand = env.gui.clipboard.copyCommand;
   requiresWlClipboard = clipboardCopyCommand == "wl-copy";
-  terminalApp = env.gui.terminalApp;
 in
 {
   nixpkgs.config.allowUnfree = true;
@@ -31,7 +30,6 @@ in
   targets.genericLinux.nixGL.packages = pkgs.lib.mkIf (env.os == "linux") nixgl.packages;
 
   home.packages = [
-    # pkgs.alacritty
     pkgs.ast-grep
     pkgs.bat
     pkgs.bed
@@ -105,9 +103,6 @@ in
     };
     ".claude/skills/conventional-commit".source = ../../.config/claude/skills/conventional-commit;
     ".claude/skills/q".source = ../../.config/claude/skills/q;
-    ".config/alacritty/alacritty.common.toml".source = ../../.config/alacritty/alacritty.common.toml;
-    ".config/alacritty/alacritty.local.toml".source = ../../.config/alacritty/alacritty.${env.os}.toml;
-    ".config/alacritty/alacritty.toml".source = ../../.config/alacritty/alacritty.toml;
     ".config/fish/completions/git-sw.fish".source = ../../.config/fish/completions/git-sw.fish;
     ".config/gdb/gdbinit".source = ../../.config/gdb/gdbinit;
     ".config/git/ignore".source = ../../.config/git/ignore;
@@ -167,10 +162,8 @@ in
     ".local/share/fonts/BIZUDPGothic-Regular.ttf".source =
       "${pkgs.biz-ud-gothic}/share/fonts/truetype/BIZUDPGothic-Regular.ttf";
     ".zshrc".source = ../config/zsh/.zshrc;
-    "bin/__alacritty-toggle-opacity".source = ../../bin/__alacritty-toggle-opacity;
     "bin/__claude-code-notify".source = ../../bin/__claude-code-notify;
     "bin/__claude-code-statusline".source = ../../bin/__claude-code-statusline;
-    "bin/tmux-pane-idx".source = ../../bin/tmux-pane-idx;
 
     ".config/git/config".text =
       builtins.readFile ../../.config/git/config
@@ -219,41 +212,6 @@ in
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
-  };
-
-  programs.tmux = {
-    enable = true;
-
-    sensibleOnTop = false;
-
-    aggressiveResize = true;
-    baseIndex = 1;
-    clock24 = true;
-    escapeTime = 5;
-    historyLimit = 50000;
-    mouse = false;
-    prefix = "C-t";
-    terminal = "tmux-256color";
-
-    extraConfig =
-      let
-        commonConfig = builtins.readFile ../config/tmux/tmux.conf;
-        clipboardConfig =
-          if clipboardCopyCommand != null then
-            ''
-              bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "${clipboardCopyCommand}"
-            ''
-          else
-            "";
-        terminalConfig =
-          if terminalApp == "alacritty" then
-            ''
-              set-option -ga terminal-overrides ',alacritty:RGB'
-            ''
-          else
-            "";
-      in
-      commonConfig + clipboardConfig + terminalConfig;
   };
 
   programs.bash = {

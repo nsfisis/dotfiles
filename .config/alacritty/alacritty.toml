@@ -1,5 +1,0 @@
-[general]
-import = [
-  "./alacritty.common.toml",
-  "./alacritty.local.toml",
-]

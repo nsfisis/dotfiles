@@ -56,7 +56,6 @@ sqlite-3.54.0-bin
 starship-1.27.0
 term-banner-1.2.0
 term-clock-1.1.1
-tmux-3.8
 tokei-15.0.0
 tree-2.3.2
 typescript-language-server-6.1.0

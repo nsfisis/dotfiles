@@ -12,8 +12,7 @@
       "gui": {
         "clipboard": {
           "copyCommand": "wl-copy"
-        },
-        "terminalApp": "alacritty"
+        }
       }
     }
   }

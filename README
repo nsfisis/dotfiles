@@ -29,8 +29,6 @@ $ ./bootstrap akashi
 $ fc-cache -fv
 
 $ sudo adduser $(whoami) docker
-
-$ cargo install alacritty
 ```
 
 ## PC 168
@@ -44,11 +42,6 @@ $ brew install libiconv
 $ ./bootstrap pc168
 
 $ fc-cache -fv
-
-$ brew install --cask alacritty
-
-$ /usr/local/opt/ncurses/bin/infocmp tmux-256color > /var/tmp/tmux-256color.info
-$ tic -xe tmux-256color /var/tmp/tmux-256color.info
 
 # Restart your machine.
 ```
