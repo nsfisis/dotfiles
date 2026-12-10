@@ -106,6 +106,7 @@ in
     ".config/fish/completions/git-sw.fish".source = ../../.config/fish/completions/git-sw.fish;
     ".config/gdb/gdbinit".source = ../../.config/gdb/gdbinit;
     ".config/git/ignore".source = ../../.config/git/ignore;
+    ".config/kitty/detach_or_duplicate.py".source = ../../.config/kitty/detach_or_duplicate.py;
     ".config/kitty/kitty.conf".source = ../../.config/kitty/kitty.conf;
     ".config/kitty/kitty.linux.conf".source = ../../.config/kitty/kitty.linux.conf;
     ".config/kitty/kitty.macos.conf".source = ../../.config/kitty/kitty.macos.conf;
