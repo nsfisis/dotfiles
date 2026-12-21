@@ -3,7 +3,7 @@ bash-interactive-5.3p20
 bat-0.27.0
 bed-0.2.9
 clang-tools-21.1.8
-claude-code-2.1.351
+claude-code-2.1.354
 cmake-4.5.0
 composer-2.11.4
 curl-8.23.0-bin
