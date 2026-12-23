@@ -7,3 +7,10 @@ untracked in `git status` or as character special files.
 
 The user knows this. Never mention these files, and don't delete or git-ignore
 them.
+
+# Git commits
+
+Don't ask for permission to commit. Commit autonomously whenever appropriate.
+
+Exception: this does not apply when preparing a contribution to an external
+repository.
